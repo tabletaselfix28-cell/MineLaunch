@@ -1,0 +1,9 @@
+Fuente "minecraft" (Minecraft Regular) - (c) Pwnage_Block 2011, FontStruct (http://fontstruct.com)
+Licencia: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Obtenida del paquete npm "typeface-minecraft".
+MODIFICADA para MineLaunch: se anadieron las letras con tilde, dieresis, enie y cedilla
+(a e i o u y n c y sus mayusculas) y se aumento el espacio superior de linea.
+El archivo modificado se distribuye bajo la misma licencia CC BY-SA 3.0.
+Esta fuente es un trabajo de aficionado y no esta afiliada a Mojang ni a Microsoft.

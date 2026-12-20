@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "9r0iz25uabA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch(4)\\MineLaunch\\MineLaunch\\MineLaunch.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Felipe Xacur Quijano\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.28\\microsoft.windowsdesktop.app.ref.8.0.28.nupkg.sha512",
+    "C:\\Users\\Felipe Xacur Quijano\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.28\\microsoft.netcore.app.ref.8.0.28.nupkg.sha512",
+    "C:\\Users\\Felipe Xacur Quijano\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.28\\microsoft.aspnetcore.app.ref.8.0.28.nupkg.sha512",
+    "C:\\Users\\Felipe Xacur Quijano\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.28\\microsoft.netcore.app.host.win-x64.8.0.28.nupkg.sha512"
+  ],
+  "logs": []
+}

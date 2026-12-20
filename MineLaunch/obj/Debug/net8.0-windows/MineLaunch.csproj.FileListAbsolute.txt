@@ -1,0 +1,17 @@
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\Assets\icon.ico
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\Assets\minecraft.ttf
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\Assets\FONT-LICENSE.txt
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\MineLaunch.exe
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\MineLaunch.deps.json
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\MineLaunch.runtimeconfig.json
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\MineLaunch.dll
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\bin\Debug\net8.0-windows\MineLaunch.pdb
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.AssemblyInfoInputs.cache
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.AssemblyInfo.cs
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.csproj.CoreCompileInputs.cache
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.dll
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\refint\MineLaunch.dll
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.pdb
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\MineLaunch.genruntimeconfig.cache
+C:\Users\Felipe Xacur Quijano\Downloads\MineLaunch(4)\MineLaunch\MineLaunch\obj\Debug\net8.0-windows\ref\MineLaunch.dll
