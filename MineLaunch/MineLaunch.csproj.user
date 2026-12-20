@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="LegacyVersionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="LoaderInstallForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ModBrowserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ServerDownloadForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ServerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ServerPropertiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="VersionCatalogForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

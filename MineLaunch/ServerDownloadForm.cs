@@ -103,8 +103,17 @@ public class ServerDownloadForm : Form
             {
                 if (_paper == null)
                 {
-                    var j = JsonNode.Parse(await MojangApi.Http.GetStringAsync("https://api.papermc.io/v2/projects/paper"));
-                    _paper = j["versions"].AsArray().Select(v => (string)v).Reverse().ToList();
+                    var j = JsonNode.Parse(await MojangApi.Http.GetStringAsync("https://fill.papermc.io/v3/projects/paper/versions"));
+                    if (j?["versions"] is not JsonArray paperVersions)
+                        throw new Exception("Paper devolvió un formato de versiones no válido.");
+
+                    _paper = paperVersions
+                        .Select(v => v?["version"]?["id"] is JsonValue id && id.TryGetValue<string>(out var value)
+                            ? value
+                            : null)
+                        .Where(v => !string.IsNullOrWhiteSpace(v))
+                        .Distinct()
+                        .ToList();
                 }
                 _version.Items.AddRange(_paper.Cast<object>().ToArray());
             }
@@ -135,17 +144,18 @@ public class ServerDownloadForm : Form
 
             if (IsPaper)
             {
-                string api = $"https://api.papermc.io/v2/projects/paper/versions/{mc}";
+                string api = $"https://fill.papermc.io/v3/projects/paper/versions/{mc}";
                 var info = JsonNode.Parse(await MojangApi.Http.GetStringAsync(api, ct));
                 var builds = info["builds"].AsArray();
                 if (builds.Count == 0) throw new Exception("Paper aun no tiene builds para " + mc);
-                int build = (int)builds[builds.Count - 1];
+                int build = (int)builds[0];
                 var bi = JsonNode.Parse(await MojangApi.Http.GetStringAsync($"{api}/builds/{build}", ct));
-                string name = (string)bi["downloads"]["application"]["name"];
-                sha256 = (string)bi["downloads"]["application"]["sha256"];
-                url = $"{api}/builds/{build}/downloads/{name}";
-                file = $"paper-{mc}-{build}.jar";
-                java = await MojangJavaAsync(mc, ct);
+                var download = bi["downloads"]?["server:default"];
+                if (download == null) throw new Exception("Paper no tiene un archivo de servidor para " + mc);
+                url = (string)download["url"];
+                file = (string)download["name"] ?? $"paper-{mc}-{build}.jar";
+                sha256 = (string)download["checksums"]?["sha256"];
+                java = (int?)info["version"]?["java"]?["version"]?["minimum"] ?? 0;
             }
             else
             {
