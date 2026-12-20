@@ -1,7 +1,7 @@
 # MineLaunch 1.3
 
 Launcher de Minecraft Java (Visual Studio 2022, C# WinForms, .NET 8) con letra y colores estilo Minecraft.
-Abre `MineLaunch.sln` y pulsa F5.
+
 
 ## Qué incluye
 - **Perfiles** con su propia carpeta de guardado (`--gameDir`): mundos, mods, config, capturas.
