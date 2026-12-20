@@ -27,8 +27,6 @@ Launcher de Minecraft Java (Visual Studio 2022, C# WinForms, .NET 8) con letra y
 `Assets/minecraft.ttf`: "Minecraft Regular" de Pwnage_Block (CC BY-SA 3.0), modificada para añadir tildes, ñ, diéresis y ç.
 Ver `Assets/FONT-LICENSE.txt`. Si falta el archivo, el launcher usa Segoe UI.
 
-## Límites
-Cuenta offline (sin login de Microsoft). NeoForge solo para 1.20.2 en adelante (el de 1.20.1 usa otro nombre en Maven).
 
 ## Fuentes de mods y recursos (v1.4.0)
 
