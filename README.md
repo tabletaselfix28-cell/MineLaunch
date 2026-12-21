@@ -1,6 +1,6 @@
 <img width="1200" height="1200" alt="minecraft-logo--v1" src="https://github.com/user-attachments/assets/ebbd2947-df27-4c66-9505-5647199ef746" />
 
-# MineLaunch 1.4
+# MineLaunch
 
 Launcher de Minecraft Java (Visual Studio 2022, C# WinForms, .NET 8) con letra y colores estilo Minecraft.
 
