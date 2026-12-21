@@ -9,6 +9,9 @@ public class Profile
     public string Name { get; set; } = "Nuevo perfil";
     public string Username { get; set; } = "Jugador";
 
+    /// <summary>"" = por defecto; "builtin:xxx" o "file:nombre.png" (ver ProfileIcons).</summary>
+    public string IconKey { get; set; } = "";
+
     /// <summary>false = versión oficial de Mojang (se descarga). true = tu propio .jar.</summary>
     public bool UseCustomJar { get; set; }
     public string VersionId { get; set; } = "";

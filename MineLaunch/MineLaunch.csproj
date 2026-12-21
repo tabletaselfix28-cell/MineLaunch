@@ -10,7 +10,7 @@
     <RootNamespace>MineLaunch</RootNamespace>
     <AssemblyName>MineLaunch</AssemblyName>
     <Product>MineLaunch</Product>
-    <Version>1.4.0</Version>
+    <Version>1.5.1</Version>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <Content Include="Assets\icon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\background.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\minecraft.ttf" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\FONT-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

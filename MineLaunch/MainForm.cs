@@ -7,7 +7,7 @@ public class MainForm : Form
 {
     readonly Settings _s = Config.Load();
 
-    readonly ListBox _lst = new() { Dock = DockStyle.Fill, IntegralHeight = false };
+    readonly ListBox _lst = new() { Dock = DockStyle.Fill, IntegralHeight = false, DrawMode = DrawMode.OwnerDrawFixed };
     readonly Label _info = new() { Dock = DockStyle.Fill, AutoSize = false };
     readonly Button _play = new() { Text = "JUGAR", Tag = "primary" };
     readonly Button _stop = new() { Text = "Detener", Enabled = false };
@@ -115,6 +115,8 @@ public class MainForm : Form
         _versionsMenu.Items.Add("Crear versión desde un .jar (Alpha/Beta)...", null, (_, _) => OpenLegacy());
 
         // ----- eventos -----
+        _lst.ItemHeight = Math.Max(72, Theme.Body.Height * 2 + 20);
+        _lst.DrawItem += DrawProfile;
         _lst.SelectedIndexChanged += (_, _) => { UpdateInfo(); SaveLast(); };
         _lst.DoubleClick += (_, _) => EditProfile();
         _new.Click += (_, _) => NewProfile();
@@ -140,6 +142,29 @@ public class MainForm : Form
     }
 
     // ----------------- Perfiles -----------------
+
+    void DrawProfile(object sender, DrawItemEventArgs e)
+    {
+        if (e.Index < 0) return;
+        var p = (Profile)_lst.Items[e.Index];
+        bool sel = (e.State & DrawItemState.Selected) != 0;
+        using (var bg = new SolidBrush(sel ? Theme.Stone : Theme.Field))
+            e.Graphics.FillRectangle(bg, e.Bounds);
+
+        int pad = 8;
+        int sz = e.Bounds.Height - pad * 2;
+        e.Graphics.DrawImage(ProfileIcons.Get(p, sz), e.Bounds.X + pad, e.Bounds.Y + pad, sz, sz);
+
+        int tx = e.Bounds.X + pad * 2 + sz;
+        int tw = Math.Max(10, e.Bounds.Right - tx - pad);
+        var flags = TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding;
+        string sub = p.UseCustomJar ? Path.GetFileName(p.JarPath ?? "") : p.VersionId;
+        int h = Theme.Body.Height;
+        int y0 = e.Bounds.Y + (e.Bounds.Height - h * 2 - 4) / 2;
+        TextRenderer.DrawText(e.Graphics, p.Name ?? "", Theme.Body, new Rectangle(tx, y0, tw, h), Theme.Text, flags);
+        TextRenderer.DrawText(e.Graphics, string.IsNullOrEmpty(sub) ? "(sin versión)" : sub, Theme.Body,
+            new Rectangle(tx, y0 + h + 4, tw, h), sel ? Theme.Text : Theme.Muted, flags);
+    }
 
     Profile Selected => _lst.SelectedItem as Profile;
 

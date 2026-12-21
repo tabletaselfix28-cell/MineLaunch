@@ -8,6 +8,8 @@ public class ProfileForm : Form
 
     readonly TextBox txtName = new();
     readonly TextBox txtUser = new();
+    readonly PictureBox picIcon = new() { Width = 72, Height = 72, SizeMode = PictureBoxSizeMode.CenterImage };
+    string _iconKey = "";
     readonly TextBox txtJar = new();
     readonly TextBox txtLibs = new();
     readonly TextBox txtNatives = new();
@@ -63,6 +65,17 @@ public class ProfileForm : Form
 
         Row("Nombre del perfil", txtName);
         Row("Usuario (offline)", txtUser);
+
+        var iconPanel = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
+        var btnIcon = new Button { Text = "Elegir icono...", AutoSize = true };
+        btnIcon.Click += (_, _) =>
+        {
+            using var f = new IconPickerForm(_p.Id, _iconKey);
+            if (f.ShowDialog(this) == DialogResult.OK) { _iconKey = f.ResultKey; ShowIcon(); }
+        };
+        iconPanel.Controls.Add(picIcon);
+        iconPanel.Controls.Add(btnIcon);
+        Row("Icono", iconPanel);
 
         Full(rdoMojang);
         var verButtons = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
@@ -123,6 +136,8 @@ public class ProfileForm : Form
         chkSnap.CheckedChanged += (_, _) => FillVersions();
     }
 
+    void ShowIcon() => picIcon.Image = ProfileIcons.Get(_iconKey, 64);
+
     void Row(string label, Control c, Control extra = null, List<Control> group = null)
     {
         _grid.RowCount = _row + 1;
@@ -181,6 +196,8 @@ public class ProfileForm : Form
     {
         txtName.Text = _p.Name;
         txtUser.Text = _p.Username;
+        _iconKey = _p.IconKey ?? "";
+        ShowIcon();
         rdoJar.Checked = _p.UseCustomJar;
         rdoMojang.Checked = !_p.UseCustomJar;
         cmbVersion.Text = _p.VersionId;
@@ -336,6 +353,7 @@ public class ProfileForm : Form
 
         _p.Name = txtName.Text.Trim();
         _p.Username = txtUser.Text.Trim();
+        _p.IconKey = _iconKey;
         _p.UseCustomJar = rdoJar.Checked;
         _p.VersionId = cmbVersion.Text.Trim();
         _p.JarPath = txtJar.Text.Trim();

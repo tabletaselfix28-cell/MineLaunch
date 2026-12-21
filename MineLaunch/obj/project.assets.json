@@ -12,13 +12,13 @@
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
-    "version": "1.4.0",
+    "version": "1.5.1",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch\\MineLaunch\\MineLaunch.csproj",
+      "projectUniqueName": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch(7)\\MineLaunch\\MineLaunch\\MineLaunch.csproj",
       "projectName": "MineLaunch",
-      "projectPath": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch\\MineLaunch\\MineLaunch.csproj",
+      "projectPath": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch(7)\\MineLaunch\\MineLaunch\\MineLaunch.csproj",
       "packagesPath": "C:\\Users\\Felipe Xacur Quijano\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch\\MineLaunch\\obj\\",
+      "outputPath": "C:\\Users\\Felipe Xacur Quijano\\Downloads\\MineLaunch(7)\\MineLaunch\\MineLaunch\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

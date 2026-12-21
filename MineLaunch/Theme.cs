@@ -73,6 +73,34 @@ public static class Theme
         return Program.AppIcon?.ToBitmap();
     }
 
+    static Image _background;
+    static bool _bgLoaded;
+
+    /// <summary>Textura de fondo (tierra de Minecraft). Null si falta el archivo.</summary>
+    public static Image Background
+    {
+        get
+        {
+            if (!_bgLoaded)
+            {
+                _bgLoaded = true;
+                try
+                {
+                    string p = Path.Combine(AppContext.BaseDirectory, "Assets", "background.png");
+                    if (File.Exists(p))
+                    {
+                        // se carga en memoria para no dejar el archivo bloqueado
+                        using var fs = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.Read);
+                        using var tmp = Image.FromStream(fs);
+                        _background = new Bitmap(tmp);
+                    }
+                }
+                catch { _background = null; }
+            }
+            return _background;
+        }
+    }
+
     public static void Apply(Control c)
     {
         string tag = c.Tag as string;
@@ -82,6 +110,16 @@ public static class Theme
             case Form f:
                 f.BackColor = Bg;
                 f.ForeColor = Text;
+                if (Background != null)
+                {
+                    f.BackgroundImage = Background;
+                    f.BackgroundImageLayout = ImageLayout.Tile;
+                }
+                break;
+            case Panel _:
+            case GroupBox _:
+                if (Background != null) c.BackColor = Color.Transparent;
+                c.ForeColor = Text;
                 break;
             case Button b:
                 StyleButton(b, tag == "primary");
@@ -120,6 +158,7 @@ public static class Theme
                 break;
             default:
                 c.ForeColor = c is Label lbl && tag == "muted" ? Muted : Text;
+                if (Background != null && c is Label or CheckBox or RadioButton) c.BackColor = Color.Transparent;
                 break;
         }
 
